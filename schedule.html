@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SCHEDULE | HERO!NE-Z PROJECT</title>
+    <meta name="description" content="HERO!NE-Z PROJECTの公開スケジュール、キャラクターの誕生日、物語世界の現在地をご紹介します。">
+    <meta name="author" content="hayatodrum">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://heroinez.github.io/schedule.html">
+
+    <link rel="stylesheet" href="style.css">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HERO!NE-Z PROJECT">
+    <meta property="og:title" content="SCHEDULE | HERO!NE-Z PROJECT">
+    <meta property="og:description" content="現実世界と物語世界、2つの時間軸。">
+    <meta property="og:url" content="https://heroinez.github.io/schedule.html">
+    <meta property="og:image" content="https://heroinez.github.io/images/ogp.png">
+    <meta property="og:image:width" content="1734">
+    <meta property="og:image:height" content="907">
+    <meta property="og:image:alt" content="HERO!NE-Z PROJECT 公式ロゴ">
+    <meta property="og:locale" content="ja_JP">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@heroine_z6">
+    <meta name="twitter:title" content="SCHEDULE | HERO!NE-Z PROJECT">
+    <meta name="twitter:description" content="現実世界と物語世界、2つの時間軸。">
+    <meta name="twitter:image" content="https://heroinez.github.io/images/ogp.png">
+</head>
+
+<body>
+
+<header>
+    <button class="menu-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="nav-menu">☰</button>
+
+    <nav id="nav-menu">
+        <a href="index.html">TOP</a>
+        <a href="news.html">NEWS</a>
+        <a href="about.html">ABOUT</a>
+        <a href="character.html">CHARACTER</a>
+        <a href="story.html">STORY</a>
+        <a href="music.html">MUSIC</a>
+    </nav>
+</header>
+
+<main class="schedule-page">
+
+    <h1 class="schedule-heading">SCHEDULE</h1>
+
+    <p class="schedule-concept">
+        ONE PROJECT, TWO WORLDS.
+    </p>
+
+    <div class="schedule-tabs">
+
+        <button type="button" class="schedule-tab active"
+                data-world="real" aria-pressed="true">
+            REAL WORLD
+            <small>現実世界</small>
+        </button>
+
+        <button type="button" class="schedule-tab"
+                data-world="story" aria-pressed="false">
+            STORY WORLD
+            <small>物語世界</small>
+        </button>
+
+    </div>
+
+    <!-- 現実世界 -->
+
+    <section id="real-world" class="schedule-world">
+
+        <div class="schedule-clock">
+
+            <p class="schedule-label">CURRENT DATE</p>
+
+            <div id="real-date" class="schedule-current-date"></div>
+
+            <p id="real-weekday"></p>
+
+            <small>JAPAN STANDARD TIME</small>
+
+        </div>
+
+        <div class="schedule-calendar">
+
+            <div class="calendar-header">
+
+                <button type="button" id="prev-month"
+                        aria-label="前月">‹</button>
+
+                <h2 id="calendar-month"></h2>
+
+                <button type="button" id="next-month"
+                        aria-label="翌月">›</button>
+
+            </div>
+
+            <button type="button" id="calendar-today">
+                TODAY
+            </button>
+
+            <div class="calendar-weekdays">
+                <span>SUN</span>
+                <span>MON</span>
+                <span>TUE</span>
+                <span>WED</span>
+                <span>THU</span>
+                <span>FRI</span>
+                <span>SAT</span>
+            </div>
+
+            <div id="calendar-grid"></div>
+
+            <div class="calendar-legend">
+                <span class="legend-novel">● 小説公開</span>
+                <span class="legend-event">● 公開・更新予定</span>
+                <span class="legend-birthday">🎂 誕生日</span>
+            </div>
+
+        </div>
+
+        <div class="schedule-card">
+
+            <h2 id="selected-date"></h2>
+
+            <div id="day-events" aria-live="polite"></div>
+
+        </div>
+
+        <p class="schedule-note">
+            小説は毎週日曜日更新予定。<br>
+            公開予定は変更となる場合があります。<br>
+            誕生日はキャラクターの生誕記念日です。
+        </p>
+
+    </section>
+
+    <!-- 物語世界 -->
+
+    <section id="story-world" class="schedule-world" hidden>
+
+        <div class="schedule-clock">
+
+            <p class="schedule-label">CURRENT STORY TIME</p>
+
+            <div id="story-current-year"
+                 class="schedule-current-date"></div>
+
+            <h2 id="story-current-month"></h2>
+
+            <p id="story-current-chapter"></p>
+
+        </div>
+
+        <div class="schedule-card">
+
+            <p class="schedule-label">CURRENT STATUS</p>
+
+            <h2 id="story-status-title"></h2>
+
+            <p id="story-status-text"></p>
+
+        </div>
+
+        <div class="schedule-card">
+
+            <p class="schedule-label">LATEST EPISODE</p>
+
+            <h2 id="latest-episode-title"></h2>
+
+            <p id="latest-episode-description"></p>
+
+            <a id="latest-episode-link"
+               class="schedule-read-link"
+               target="_blank"
+               rel="noopener noreferrer">
+                READ ON KAKUYOMU →
+            </a>
+
+        </div>
+
+        <div class="schedule-card">
+
+            <h2>STORY TIMELINE</h2>
+
+            <div id="story-timeline"></div>
+
+        </div>
+
+        <p class="schedule-note">
+            物語世界の時間は、本編の進行に合わせて更新されます。
+        </p>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+<script src="schedule.js"></script>
+
+</body>
+</html>

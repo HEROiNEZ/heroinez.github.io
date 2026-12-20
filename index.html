@@ -76,12 +76,9 @@
 </head>
 
 <body>
+
 <!-- ローディング画面 -->
 <div id="loading-screen">
-
-    <img src="images/logo.png"
-        alt="HERO!NE-Z PROJECT"
-        class="loading-logo">
 
     <div id="loading-characters"></div>
 
@@ -94,34 +91,32 @@
     </div>
 
 </div>
-    <header>
 
-        <button class="menu-toggle"
-            aria-label="メニュー"
-            aria-expanded="false"
-            aria-controls="nav-menu">☰</button>
+<!-- 共通ヘッダー -->
+<header>
 
-        <nav id="nav-menu">
-            <a href="index.html">TOP</a>
-            <a href="news.html">NEWS</a>
-            <a href="about.html">ABOUT</a>
-            <a href="character.html">CHARACTER</a>
-            <a href="story.html">STORY</a>
-            <a href="music.html">MUSIC</a>
-        </nav>
+    <button class="menu-toggle"
+        aria-label="メニュー"
+        aria-expanded="false"
+        aria-controls="nav-menu">☰</button>
 
-    </header>
+    <nav id="nav-menu">
+        <a href="index.html">TOP</a>
+        <a href="news.html">NEWS</a>
+        <a href="about.html">ABOUT</a>
+        <a href="character.html">CHARACTER</a>
+        <a href="story.html">STORY</a>
+        <a href="music.html">MUSIC</a>
+    </nav>
 
-   <!-- MAIN VISUAL -->
+</header>
+
+<!-- MAIN VISUAL -->
 <section class="main-visual">
 
     <div class="main-visual-bg"></div>
 
     <div class="main-visual-content">
-
-        <img src="images/logo.png"
-            alt="HERO!NE-Z PROJECT公式ロゴ"
-            class="main-visual-logo">
 
         <h1>HERO!NE-Z PROJECT</h1>
 
@@ -250,34 +245,42 @@
 
 </section>
 <!-- TOP STORY -->
-<section class="top-section">
+<section class="top-story-parallax">
 
-    <h2 class="top-section-title">STORY</h2>
+    <!-- 固定背景 -->
+    <div class="top-story-background" aria-hidden="true"></div>
 
-    <div class="top-story">
+    <!-- スクロールする文字 -->
+    <div class="top-story-foreground">
 
-        <p class="top-story-catch">
-            誰もが主人公の人生(せかい)
-        </p>
+        <h2 class="top-section-title">STORY</h2>
 
-        <p>
-            2025年。<br>
-            新たな時代を担う6人の少女たち。
-        </p>
+        <div class="top-story">
 
-        <p>
-            それぞれの夢、想い、過去。<br>
-            そして、まだ見ぬ未来。
-        </p>
+            <p class="top-story-catch">
+                誰もが主人公の人生(せかい)
+            </p>
 
-        <p class="top-story-question">
-            彼女たちは、誰かのヒーローになれるのか。
-        </p>
+            <p>
+                2025年。<br>
+                新たな時代を担う6人の少女たち。
+            </p>
 
-    </div>
+            <p>
+                それぞれの夢、想い、過去。<br>
+                そして、まだ見ぬ未来。
+            </p>
 
-    <div class="top-section-navigation">
-        <a href="story.html">READ MORE →</a>
+            <p class="top-story-question">
+                彼女たちは、誰かのヒーローになれるのか。
+            </p>
+
+        </div>
+
+        <div class="top-section-navigation">
+            <a href="story.html">READ MORE →</a>
+        </div>
+
     </div>
 
 </section>

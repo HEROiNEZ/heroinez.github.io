@@ -270,9 +270,54 @@ document.head.appendChild(appleIcon);
 
 (() => {
 
-    const screen = document.getElementById("loading-screen");
+       // ローディング演出の対象ページ
 
-    if (!screen) return;
+    const currentPage =
+        window.location.pathname.split("/").pop()
+        || "index.html";
+
+    const loadingPages = [
+    "index.html",
+    "news.html",
+    "about.html",
+    "character.html",
+    "story.html",
+    "music.html",
+    "schedule.html",
+    "secret.html"
+];
+
+    // 個別記事・個別プロフィールでは表示しない
+
+    if (!loadingPages.includes(currentPage)) return;
+
+    // ローディング画面の取得
+
+    let screen = document.getElementById("loading-screen");
+
+    // 存在しない場合は自動生成
+
+    if (!screen) {
+
+        screen = document.createElement("div");
+
+        screen.id = "loading-screen";
+
+        screen.innerHTML = `
+            <div id="loading-characters"></div>
+
+            <p id="loading-member-name"></p>
+
+            <p id="loading-text">NOW LOADING...</p>
+
+            <div class="loading-progress">
+                <div class="loading-progress-bar"></div>
+            </div>
+        `;
+
+        document.body.prepend(screen);
+
+    }
 
     const members = [
         {
@@ -464,5 +509,251 @@ document.head.appendChild(appleIcon);
         observer.observe(section);
 
     });
+
+})();
+/* =========================
+   ページトップへ戻るボタン
+========================= */
+
+(() => {
+
+    const backToTop = document.createElement("button");
+
+    backToTop.type = "button";
+    backToTop.className = "back-to-top";
+
+    backToTop.setAttribute(
+        "aria-label", "ページの最上部へ戻る"
+    );
+
+    backToTop.innerHTML =
+        '<i class="fa-solid fa-chevron-up" aria-hidden="true"></i>';
+
+    document.body.appendChild(backToTop);
+
+    // スクロール位置に応じて表示・非表示
+
+    function updateBackToTop() {
+
+        backToTop.classList.toggle(
+            "visible",
+            window.scrollY >= 300
+        );
+
+    }
+
+    window.addEventListener(
+        "scroll",
+        updateBackToTop,
+        { passive: true }
+    );
+
+    updateBackToTop();
+
+    // ページ最上部へ移動
+
+    backToTop.addEventListener("click", () => {
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        window.scrollTo({
+            top: 0,
+            behavior: reducedMotion ? "instant" : "smooth"
+        });
+
+    });
+
+})();
+/* =========================
+   HOMEへ戻るボタン
+========================= */
+
+(() => {
+
+    const path = window.location.pathname;
+
+    // TOPページでは表示しない
+
+  if (path.endsWith("/") || path.endsWith("/index.html")) return;
+
+    document.body.classList.add("has-home-button");
+
+    const homeButton = document.createElement("a");
+
+    homeButton.className = "back-to-top home-button";
+    homeButton.href = window.location.pathname.includes("/news/")
+    ? "../index.html"
+    : "index.html";
+
+    homeButton.setAttribute(
+        "aria-label", "TOPページへ戻る"
+    );
+
+    homeButton.innerHTML =
+        '<i class="fa-solid fa-house" aria-hidden="true"></i>';
+
+    document.body.appendChild(homeButton);
+
+})();
+/* =========================
+   プロフィールナビゲーション
+   前後のメンバーへの移動
+========================= */
+
+(() => {
+
+    const memberGroups = [
+
+        // HERO!NE-Z
+
+        [
+            "maika.html",
+            "nanami.html",
+            "kanon.html",
+            "chiharu.html",
+            "mio.html",
+            "yuzuki.html"
+        ],
+
+        // G-GIRLS'
+
+        [
+            "akane.html",
+            "miyabi.html",
+            "marina.html",
+            "rinka.html",
+            "mashiro.html",
+            "manami.html"
+        ]
+
+    ];
+
+    const currentPage =
+        window.location.pathname.split("/").pop();
+
+    const navigation =
+        document.querySelector(".profile-navigation");
+
+    if (!navigation) return;
+
+    const currentGroup = memberGroups.find(
+        group => group.includes(currentPage)
+    );
+
+    if (!currentGroup) return;
+
+    const currentIndex =
+        currentGroup.indexOf(currentPage);
+
+    const previousIndex =
+        (currentIndex - 1 + currentGroup.length)
+        % currentGroup.length;
+
+    const nextIndex =
+        (currentIndex + 1)
+        % currentGroup.length;
+
+    navigation.classList.add("three-buttons");
+
+    navigation.innerHTML = `
+        <a href="${currentGroup[previousIndex]}">
+            ← PREV MEMBER
+        </a>
+
+        <a href="character.html">
+            MEMBER LIST
+        </a>
+
+        <a href="${currentGroup[nextIndex]}">
+            NEXT MEMBER →
+        </a>
+    `;
+
+})();
+/* =========================
+   未解禁コンテンツへのリンク
+========================= */
+
+(() => {
+
+    const navMenu =
+        document.getElementById("nav-menu");
+
+    if (!navMenu) return;
+
+    if (navMenu.querySelector(".secret-nav")) return;
+
+    const secretLink = document.createElement("a");
+
+    secretLink.className = "secret-nav";
+
+    secretLink.href =
+        window.location.pathname.includes("/news/")
+            ? "../secret.html"
+            : "secret.html";
+
+    secretLink.textContent = "？？？";
+
+        // SCHEDULEへのリンク
+
+    if (!navMenu.querySelector(".schedule-nav")) {
+
+        const scheduleLink =
+            document.createElement("a");
+
+        scheduleLink.className = "schedule-nav";
+
+        scheduleLink.href =
+            window.location.pathname.includes("/news/")
+                ? "../schedule.html"
+                : "schedule.html";
+
+        scheduleLink.textContent = "SCHEDULE";
+
+        navMenu.appendChild(scheduleLink);
+
+    }
+    
+    navMenu.appendChild(secretLink);
+
+})();
+/* =========================
+   共通ヘッダーロゴ
+========================= */
+
+(() => {
+
+    const header = document.querySelector("header");
+
+    if (!header) return;
+
+    if (header.querySelector(".header-logo")) return;
+
+    const isNewsArticle =
+        window.location.pathname.includes("/news/");
+
+    const basePath = isNewsArticle ? "../" : "";
+
+    const headerLogo = document.createElement("a");
+
+    headerLogo.className = "header-logo";
+
+    headerLogo.href = basePath + "index.html";
+
+    headerLogo.setAttribute(
+        "aria-label",
+        "HERO!NE-Z PROJECT TOPページへ戻る"
+    );
+
+    headerLogo.innerHTML = `
+        <img
+            src="${basePath}images/logo.png"
+            alt="HERO!NE-Z PROJECT公式ロゴ"
+        >
+    `;
+
+    header.prepend(headerLogo);
 
 })();
