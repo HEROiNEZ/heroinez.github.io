@@ -118,3 +118,204 @@ appleIcon.rel = "apple-touch-icon";
 appleIcon.href = favicon.href;
 
 document.head.appendChild(appleIcon);
+/* =========================
+   ローディング画面
+========================= */
+
+(() => {
+
+    const screen = document.getElementById("loading-screen");
+
+    if (!screen) return;
+
+    const members = [
+        {
+            name: "赤羽舞歌",
+            image: "maika.png",
+            color: "#ff3333",
+            birthday: "08-01"
+        },
+        {
+            name: "青柳七海",
+            image: "nanami.png",
+            color: "#3366ff",
+            birthday: "10-05"
+        },
+        {
+            name: "緑谷果音",
+            image: "kanon.png",
+            color: "#33cc88",
+            birthday: "05-24"
+        },
+        {
+            name: "黄瀬知春",
+            image: "chiharu.png",
+            color: "#ffdd33",
+            birthday: "11-03"
+        },
+        {
+            name: "白樺美緒",
+            image: "mio.png",
+            color: "#ffffff",
+            birthday: "04-22"
+        },
+        {
+            name: "黒澤悠月",
+            image: "yuzuki.png",
+            color: "#999999",
+            birthday: "01-22"
+        }
+    ];
+
+    const characters =
+        document.getElementById("loading-characters");
+
+    const memberName =
+        document.getElementById("loading-member-name");
+
+    const loadingText =
+        document.getElementById("loading-text");
+
+    const today = new Date();
+
+    const date =
+        String(today.getMonth() + 1).padStart(2, "0")
+        + "-"
+        + String(today.getDate()).padStart(2, "0");
+
+    const birthdayMember = members.find(
+        member => member.birthday === date
+    );
+
+    const isRare =
+        !birthdayMember && Math.random() < 0.05;
+
+    let selectedMembers;
+
+    if (birthdayMember) {
+
+        selectedMembers = [birthdayMember];
+
+        memberName.textContent =
+            "HAPPY BIRTHDAY! " + birthdayMember.name;
+
+    } else if (isRare) {
+
+        selectedMembers = members;
+
+        characters.classList.add("rare");
+
+        memberName.textContent = "HERO!NE-Z";
+
+    } else {
+
+        const randomMember = members[
+            Math.floor(Math.random() * members.length)
+        ];
+
+        selectedMembers = [randomMember];
+
+        memberName.textContent = randomMember.name;
+
+    }
+
+    if (isRare) {
+
+        screen.style.setProperty(
+            "--loading-color", "#ffffff"
+        );
+
+        screen.style.setProperty(
+            "--loading-bar",
+            "linear-gradient(90deg, #ff3333, #3366ff, #33cc88, #ffdd33, #ffffff, #999999)"
+        );
+
+    } else {
+
+        const color = selectedMembers[0].color;
+
+        screen.style.setProperty(
+            "--loading-color", color
+        );
+
+        screen.style.setProperty(
+            "--loading-bar", color
+        );
+
+    }
+
+    selectedMembers.forEach((member, index) => {
+
+        const img = document.createElement("img");
+
+        img.src = "images/loading/" + member.image;
+
+        img.alt = member.name;
+
+        img.style.animationDelay =
+            (index * 0.12) + "s";
+
+        characters.appendChild(img);
+
+    });
+
+    loadingText.textContent = "NOW LOADING...";
+
+    screen.classList.add("active");
+
+    setTimeout(() => {
+
+        screen.classList.add("fade-out");
+
+        setTimeout(() => {
+
+            screen.remove();
+
+        }, 600);
+
+    }, 2000);
+
+})();
+/* =========================
+   TOP スクロール演出
+========================= */
+
+(() => {
+
+    const sections =
+        document.querySelectorAll(".top-section");
+
+    if (!sections.length) return;
+
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.1
+        }
+    );
+
+    sections.forEach(section => {
+
+        section.classList.add("reveal");
+
+        observer.observe(section);
+
+    });
+
+})();

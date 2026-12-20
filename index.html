@@ -27,7 +27,24 @@
 </head>
 
 <body>
+<!-- ローディング画面 -->
+<div id="loading-screen">
 
+    <img src="images/logo.png"
+        alt="HERO!NE-Z PROJECT"
+        class="loading-logo">
+
+    <div id="loading-characters"></div>
+
+    <p id="loading-member-name"></p>
+
+    <p id="loading-text">NOW LOADING...</p>
+
+    <div class="loading-progress">
+        <div class="loading-progress-bar"></div>
+    </div>
+
+</div>
     <header>
 
         <button class="menu-toggle"
@@ -46,14 +63,175 @@
 
     </header>
 
-    <img src="images/logo.png"
-        alt="HERO!NE-Z PROJECT公式ロゴ"
-        class="logo">
+   <!-- MAIN VISUAL -->
+<section class="main-visual">
 
-    <h1>HERO!NE-Z PROJECT</h1>
+    <div class="main-visual-bg"></div>
 
-    <p>誰もが主人公の人生(せかい)</p>
+    <div class="main-visual-content">
 
+        <img src="images/logo.png"
+            alt="HERO!NE-Z PROJECT公式ロゴ"
+            class="main-visual-logo">
+
+        <h1>HERO!NE-Z PROJECT</h1>
+
+        <p>誰もが主人公の人生(せかい)</p>
+
+    </div>
+
+    <a href="#top-news" class="main-visual-scroll">
+        SCROLL
+        <span>↓</span>
+    </a>
+
+</section>
+<!-- TOP NEWS -->
+<!-- TOP NEWS -->
+<section class="top-section" id="top-news">
+
+    <h2 class="top-section-title">NEWS</h2>
+
+    <div class="top-news-list">
+
+        <a href="news/20270108.2.html" class="top-news-item">
+            <span class="top-news-date">2027.01.08</span>
+            <span class="top-news-title">カクヨムにて連載開始！</span>
+            <span class="top-news-arrow">→</span>
+        </a>
+
+        <a href="news/20270108.3.html" class="top-news-item">
+            <span class="top-news-date">2027.01.08</span>
+            <span class="top-news-title">HERO!NE-Z PROJECT 公式PV公開！</span>
+            <span class="top-news-arrow">→</span>
+        </a>
+
+        <a href="news/20270108.1.html" class="top-news-item">
+            <span class="top-news-date">2027.01.08</span>
+            <span class="top-news-title">HERO!NE-Z PROJECT始動！</span>
+            <span class="top-news-arrow">→</span>
+        </a>
+
+    </div>
+
+    <div class="top-section-navigation">
+        <a href="news.html">VIEW ALL NEWS →</a>
+    </div>
+
+</section>
+<!-- TOP HERO!NE-Z -->
+<section class="top-section">
+
+    <h2 class="top-section-title">HERO!NE-Z</h2>
+
+    <div class="top-member-grid">
+
+        <a href="maika.html" class="top-member"
+            style="--member-color: #ff3333;">
+            <img src="images/maika1.PNG" alt="赤羽舞歌">
+            <h3>赤羽舞歌</h3>
+            <span>MAIKA AKABANE</span>
+        </a>
+
+        <a href="nanami.html" class="top-member"
+            style="--member-color: #3366ff;">
+            <img src="images/nanami1.PNG" alt="青柳七海">
+            <h3>青柳七海</h3>
+            <span>NANAMI AOYAGI</span>
+        </a>
+
+        <a href="kanon.html" class="top-member"
+            style="--member-color: #33cc88;">
+            <img src="images/kanon1.PNG" alt="緑谷果音">
+            <h3>緑谷果音</h3>
+            <span>KANON MIDORIYA</span>
+        </a>
+
+        <a href="chiharu.html" class="top-member"
+            style="--member-color: #ffdd33;">
+            <img src="images/chiharu1.PNG" alt="黄瀬知春">
+            <h3>黄瀬知春</h3>
+            <span>CHIHARU KISE</span>
+        </a>
+
+        <a href="mio.html" class="top-member"
+            style="--member-color: #ffffff;">
+            <img src="images/mio1.PNG" alt="白樺美緒">
+            <h3>白樺美緒</h3>
+            <span>MIO SHIRAKABA</span>
+        </a>
+
+        <a href="yuzuki.html" class="top-member"
+            style="--member-color: #999999;">
+            <img src="images/yuzuki1.PNG" alt="黒澤悠月">
+            <h3>黒澤悠月</h3>
+            <span>YUZUKI KUROSAWA</span>
+        </a>
+
+    </div>
+
+    <div class="top-section-navigation">
+        <a href="character.html">CHARACTER →</a>
+    </div>
+
+</section>
+<!-- TOP OFFICIAL PV -->
+<section class="top-section">
+
+    <h2 class="top-section-title">OFFICIAL PV</h2>
+
+    <div class="top-video">
+        <iframe
+            src="https://www.youtube.com/embed/-bpbDUGNnw8"
+            title="HERO!NE-Z PROJECT 公式PV"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <div class="top-section-navigation">
+        <a href="https://www.youtube.com/@HEROiNE-Z.Official"
+            target="_blank"
+            rel="noopener noreferrer">
+            OFFICIAL YouTube →
+        </a>
+    </div>
+
+</section>
+<!-- TOP STORY -->
+<section class="top-section">
+
+    <h2 class="top-section-title">STORY</h2>
+
+    <div class="top-story">
+
+        <p class="top-story-catch">
+            誰もが主人公の人生(せかい)
+        </p>
+
+        <p>
+            2025年。<br>
+            新たな時代を担う6人の少女たち。
+        </p>
+
+        <p>
+            それぞれの夢、想い、過去。<br>
+            そして、まだ見ぬ未来。
+        </p>
+
+        <p class="top-story-question">
+            彼女たちは、誰かのヒーローになれるのか。
+        </p>
+
+    </div>
+
+    <div class="top-section-navigation">
+        <a href="story.html">READ MORE →</a>
+    </div>
+
+</section>
     <script src="script.js"></script>
 
 </body>
