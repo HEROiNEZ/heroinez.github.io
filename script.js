@@ -1,10 +1,155 @@
 const button = document.querySelector(".menu-toggle");
 const menu = document.querySelector("#nav-menu");
 
-button.addEventListener("click", function () {
-    const isOpen = menu.classList.toggle("open");
-    button.textContent = isOpen ? "×" : "☰";
-    button.setAttribute("aria-expanded", isOpen);
+if (button && menu) {
+    button.addEventListener("click", function () {
+        const isOpen = menu.classList.toggle("open");
+        button.textContent = isOpen ? "×" : "☰";
+        button.setAttribute("aria-expanded", isOpen);
+    });
+}
+
+// =========================
+// 共通シェアボタン
+// =========================
+
+const shareSection = document.createElement("section");
+
+shareSection.className = "site-share";
+
+shareSection.innerHTML = `
+    <h2>SHARE</h2>
+
+    <p class="share-description">
+        このページをシェアする
+    </p>
+
+    <div class="share-buttons">
+
+        <a class="share-button share-x"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Xでシェアする">
+            <i class="fa-brands fa-x-twitter"></i>
+            <span>X</span>
+        </a>
+
+        <a class="share-button share-line"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="LINEでシェアする">
+            <i class="fa-brands fa-line"></i>
+            <span>LINE</span>
+        </a>
+
+        <button type="button"
+                class="share-button share-copy"
+                aria-label="URLをコピーする">
+            <i class="fa-solid fa-link"></i>
+            <span>COPY</span>
+        </button>
+
+        <button type="button"
+                class="share-button share-native"
+                aria-label="ページを共有する">
+            <i class="fa-solid fa-arrow-up-from-bracket"></i>
+            <span>SHARE</span>
+        </button>
+
+    </div>
+
+    <p class="share-status"
+       role="status"
+       aria-live="polite"></p>
+`;
+
+document.body.appendChild(shareSection);
+
+const shareURL = window.location.href;
+const shareTitle = document.title;
+
+const xShare = shareSection.querySelector(".share-x");
+const lineShare = shareSection.querySelector(".share-line");
+const copyShare = shareSection.querySelector(".share-copy");
+const nativeShare = shareSection.querySelector(".share-native");
+const shareStatus = shareSection.querySelector(".share-status");
+
+xShare.href =
+    "https://twitter.com/intent/tweet?text="
+    + encodeURIComponent(shareTitle)
+    + "&url="
+    + encodeURIComponent(shareURL);
+
+lineShare.href =
+    "https://social-plugins.line.me/lineit/share?url="
+    + encodeURIComponent(shareURL);
+
+// コピー完了メッセージ
+
+let shareMessageTimer;
+
+function showShareMessage(message) {
+
+    clearTimeout(shareMessageTimer);
+
+    shareStatus.textContent = message;
+
+    shareMessageTimer = setTimeout(() => {
+        shareStatus.textContent = "";
+    }, 3000);
+
+}
+
+// URLコピー
+
+async function copyPageURL() {
+
+    try {
+
+        await navigator.clipboard.writeText(shareURL);
+
+        showShareMessage("COPIED! URLをコピーしました");
+
+    } catch (error) {
+
+        window.prompt(
+            "以下のURLをコピーしてください。",
+            shareURL
+        );
+
+    }
+
+}
+
+copyShare.addEventListener("click", copyPageURL);
+
+// 端末標準のシェア機能
+
+nativeShare.addEventListener("click", async () => {
+
+    if (navigator.share) {
+
+        try {
+
+            await navigator.share({
+                title: shareTitle,
+                url: shareURL
+            });
+
+        } catch (error) {
+
+            if (error.name !== "AbortError") {
+                await copyPageURL();
+            }
+
+        }
+
+    } else {
+
+        await copyPageURL();
+
+    }
+
 });
 
 // =========================
@@ -118,6 +263,7 @@ appleIcon.rel = "apple-touch-icon";
 appleIcon.href = favicon.href;
 
 document.head.appendChild(appleIcon);
+
 /* =========================
    ローディング画面
 ========================= */
@@ -276,6 +422,7 @@ document.head.appendChild(appleIcon);
     }, 2000);
 
 })();
+
 /* =========================
    TOP スクロール演出
 ========================= */
