@@ -1652,3 +1652,75 @@ html {
         scroll-behavior: auto;
     }
 }
+/* =========================
+   NEWS記事 スマートフォン表示改善
+========================= */
+
+@media screen and (max-width: 768px) {
+
+    .news-article {
+        width: 96%;
+        margin: 30px auto;
+    }
+
+    .news-article-content {
+        padding: 25px 16px;
+        text-align: left;
+    }
+
+    .news-article-date {
+        font-size: 14px;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+    }
+
+    .news-article-content h2 {
+        font-size: 18px;
+        line-height: 1.5;
+        text-align: left;
+        padding-bottom: 20px;
+        margin-bottom: 25px;
+    }
+
+    .news-article-body {
+        font-size: 15px;
+        line-height: 1.7;
+        text-align: left;
+    }
+
+    .news-article-body p {
+        font-size: 15px;
+        line-height: 1.7;
+        margin: 0 0 24px;
+    }
+
+    .news-article-body h3 {
+        font-size: 17px;
+        margin-top: 25px;
+        margin-bottom: 15px;
+    }
+
+    .news-article-body li {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .news-article-body .news-article-note {
+        font-size: 12px;
+    }
+
+    .news-article-signature {
+        text-align: right;
+        margin-top: 30px;
+    }
+
+    .news-article-signature p {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .news-article-signature p:last-child {
+        font-size: 16px;
+    }
+
+}
