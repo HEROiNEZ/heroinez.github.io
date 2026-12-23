@@ -3527,3 +3527,625 @@ h1,
         transition: none;
     }
 }
+
+/* ========================================
+   SPECIAL
+======================================== */
+
+.special-page {
+    width: 92%;
+    max-width: 1200px;
+    margin: 60px auto 100px;
+    box-sizing: border-box;
+}
+
+.special-page * {
+    box-sizing: border-box;
+}
+
+/* ページタイトル */
+
+.special-heading {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(36px, 5vw, 60px);
+    letter-spacing: 8px;
+    color: #ffffff;
+    margin: 0 0 30px;
+    text-align: center;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.special-heading::after {
+    content: "";
+    display: block;
+    width: 180px;
+    height: 3px;
+    margin: 25px auto 0;
+    background: linear-gradient(
+        90deg,
+        #ff3333,
+        #3366ff,
+        #33cc88,
+        #ffdd33,
+        #ffffff,
+        #999999
+    );
+}
+
+/* 紹介文 */
+
+.special-introduction {
+    color: #cccccc;
+    font-size: 16px;
+    letter-spacing: 2px;
+    line-height: 2;
+    margin: 0 0 60px;
+    text-align: center;
+}
+
+/* コンテンツ一覧 */
+
+.special-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+/* コンテンツカード */
+
+.special-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: #ffffff;
+    text-decoration: none;
+    background: #151515;
+    border: 1px solid #444444;
+    border-radius: 10px;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.special-card:hover {
+    transform: translateY(-5px);
+    border-color: #ffffff;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+}
+
+.special-card:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 5px;
+}
+
+/* バナーエリア */
+
+.special-card-visual {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid #444444;
+}
+
+.side-story-visual {
+    background-image: linear-gradient(
+        135deg,
+        #252039,
+        #080808
+    );
+}
+
+.gallery-visual {
+    background-image: linear-gradient(
+        135deg,
+        #253039,
+        #080808
+    );
+}
+
+.special-card-visual i {
+    font-size: 65px;
+    color: #ffffff;
+    opacity: 0.65;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+/* カード本文 */
+
+.special-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 30px;
+    text-align: left;
+}
+
+.special-card-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #999999;
+}
+
+.special-card-content h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(18px, 2.2vw, 28px);
+    letter-spacing: 2px;
+    line-height: 1.5;
+    color: #ffffff;
+    margin: 15px 0 20px;
+    overflow-wrap: anywhere;
+}
+
+.special-card-content p {
+    color: #cccccc;
+    font-size: 15px;
+    line-height: 2;
+    margin: 0 0 30px;
+}
+
+.special-card-link {
+    display: block;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #444444;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-align: right;
+    color: #ffffff;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 768px) {
+
+    .special-page {
+        width: 92%;
+        margin: 40px auto 70px;
+    }
+
+    .special-heading {
+        font-size: 36px;
+        letter-spacing: 5px;
+    }
+
+    .special-introduction {
+        font-size: 13px;
+        letter-spacing: 1px;
+        margin-bottom: 35px;
+    }
+
+    .special-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .special-card-content {
+        padding: 22px;
+    }
+
+    .special-card-content h2 {
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+
+    .special-card-content p {
+        font-size: 13px;
+    }
+
+    .special-card-visual i {
+        font-size: 50px;
+    }
+
+    .special-card-link {
+        font-size: 11px;
+    }
+}
+
+/* アニメーション軽減設定 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .special-card {
+        transition: none;
+    }
+
+    .special-card:hover {
+        transform: none;
+    }
+}
+
+/* ========================================
+   SIDE STORY
+======================================== */
+
+.side-story-page {
+    width: 92%;
+    max-width: 1200px;
+    margin: 60px auto 100px;
+    box-sizing: border-box;
+}
+
+.side-story-page * {
+    box-sizing: border-box;
+}
+
+/* ページタイトル */
+
+.side-story-heading-area {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.side-story-subtitle {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #999999;
+    margin: 0 0 20px;
+}
+
+.side-story-heading {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(32px, 5vw, 60px);
+    letter-spacing: 8px;
+    color: #ffffff;
+    margin: 0 0 35px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.side-story-heading::after {
+    content: "";
+    display: block;
+    width: 180px;
+    height: 3px;
+    margin: 25px auto 0;
+    background: linear-gradient(
+        90deg,
+        #ff3333,
+        #3366ff,
+        #33cc88,
+        #ffdd33,
+        #ffffff,
+        #999999
+    );
+}
+
+/* キャッチコピー・紹介文 */
+
+.side-story-catch {
+    font-size: clamp(16px, 2.5vw, 24px);
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.8;
+    color: #ffffff;
+    margin: 0 0 30px;
+}
+
+.side-story-introduction {
+    font-size: 15px;
+    color: #cccccc;
+    line-height: 2.4;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* エピソード一覧 */
+
+.side-story-episodes {
+    margin: 0 auto 35px;
+}
+
+.side-story-section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(20px, 3vw, 30px);
+    letter-spacing: 4px;
+    text-align: center;
+    color: #ffffff;
+    margin: 0 0 35px;
+}
+
+.side-story-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* エピソードカード */
+
+.side-story-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #181818, #080808);
+    border: 1px solid #444444;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.side-story-card:hover {
+    border-color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+}
+
+.side-story-thumbnail {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.side-story-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+    text-align: left;
+}
+
+.side-story-episode-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #aaaaaa;
+    margin: 0 0 12px;
+}
+
+.side-story-card-content h3 {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #ffffff;
+    margin: 0 0 12px;
+}
+
+.side-story-description {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #bbbbbb;
+    margin: 0 0 20px;
+}
+
+.side-story-play-button {
+    display: block;
+    margin-top: auto;
+    padding: 12px;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.side-story-play-button:hover {
+    background: #ffffff;
+    color: #000000;
+}
+
+/* エピソード一覧のページ切り替え */
+
+.side-story-pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+.side-story-pagination[hidden] {
+    display: none;
+}
+
+.side-story-pagination button {
+    min-width: 40px;
+    height: 40px;
+    background: #111111;
+    border: 1px solid #555555;
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.side-story-pagination button:hover,
+.side-story-pagination button.active {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+/* エピソード未公開時 */
+
+.side-story-coming-soon {
+    grid-column: 1 / -1;
+    background: linear-gradient(
+        135deg,
+        #181818,
+        #080808
+    );
+    border: 1px solid #444444;
+    border-radius: 10px;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.side-story-coming-soon i {
+    font-size: 60px;
+    color: #999999;
+    margin-bottom: 25px;
+}
+
+.side-story-coming-soon h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(20px, 3vw, 30px);
+    letter-spacing: 4px;
+    color: #ffffff;
+    margin: 0 0 20px;
+}
+
+.side-story-coming-soon p {
+    font-size: 14px;
+    color: #999999;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* 注意事項 */
+
+.side-story-notice {
+    margin: 30px auto 60px;
+    padding: 15px 10px;
+    text-align: center;
+}
+
+.side-story-notice p {
+    font-size: 12px;
+    color: #aaaaaa;
+    line-height: 1.8;
+    margin: 8px 0;
+}
+
+.side-story-notice i {
+    margin-right: 5px;
+}
+
+/* SPECIALへ戻るボタン */
+
+.side-story-navigation {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.side-story-navigation a {
+    display: inline-block;
+    max-width: 100%;
+    padding: 18px 35px;
+    border: 1px solid #ffffff;
+    border-radius: 5px;
+    background: #080808;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.side-story-navigation a:hover {
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.side-story-navigation a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 5px;
+}
+
+/* タブレット対応 */
+
+@media (max-width: 1024px) {
+
+    .side-story-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 768px) {
+
+    .side-story-page {
+        margin: 40px auto 70px;
+    }
+
+    .side-story-heading-area {
+        margin-bottom: 45px;
+    }
+
+    .side-story-subtitle {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .side-story-heading {
+        font-size: 32px;
+        letter-spacing: 4px;
+    }
+
+    .side-story-catch {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    .side-story-introduction {
+        font-size: 13px;
+        line-height: 2.3;
+        letter-spacing: 0;
+    }
+
+    .side-story-section-title {
+        font-size: 22px;
+        letter-spacing: 3px;
+    }
+
+    .side-story-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .side-story-coming-soon {
+        padding: 50px 15px;
+    }
+
+    .side-story-coming-soon i {
+        font-size: 45px;
+    }
+
+    .side-story-coming-soon h3 {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+    .side-story-coming-soon p {
+        font-size: 12px;
+    }
+
+    .side-story-notice {
+        margin: 20px auto 35px;
+    }
+
+    .side-story-notice p {
+        font-size: 11px;
+    }
+
+    .side-story-navigation a {
+        font-size: 11px;
+        padding: 15px 25px;
+    }
+
+}
+
+/* アニメーション軽減設定 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .side-story-navigation a {
+        transition: none;
+    }
+
+}

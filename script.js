@@ -1,3 +1,4 @@
+
 const button = document.querySelector(".menu-toggle");
 const menu = document.querySelector("#nav-menu");
 
@@ -270,22 +271,24 @@ document.head.appendChild(appleIcon);
 
 (() => {
 
-       // ローディング演出の対象ページ
+    // ローディング演出の対象ページ
 
     const currentPage =
         window.location.pathname.split("/").pop()
         || "index.html";
 
     const loadingPages = [
-    "index.html",
-    "news.html",
-    "about.html",
-    "character.html",
-    "story.html",
-    "music.html",
-    "schedule.html",
-    "secret.html"
-];
+        "index.html",
+        "news.html",
+        "about.html",
+        "character.html",
+        "story.html",
+        "music.html",
+        "schedule.html",
+        "special.html",
+        "side-story.html",
+        "secret.html"
+    ];
 
     // 個別記事・個別プロフィールでは表示しない
 
@@ -511,6 +514,7 @@ document.head.appendChild(appleIcon);
     });
 
 })();
+
 /* =========================
    ページトップへ戻るボタン
 ========================= */
@@ -566,6 +570,7 @@ document.head.appendChild(appleIcon);
     });
 
 })();
+
 /* =========================
    HOMEへ戻るボタン
 ========================= */
@@ -576,16 +581,18 @@ document.head.appendChild(appleIcon);
 
     // TOPページでは表示しない
 
-  if (path.endsWith("/") || path.endsWith("/index.html")) return;
+    if (path.endsWith("/") || path.endsWith("/index.html")) return;
 
     document.body.classList.add("has-home-button");
 
     const homeButton = document.createElement("a");
 
     homeButton.className = "back-to-top home-button";
-    homeButton.href = window.location.pathname.includes("/news/")
-    ? "../index.html"
-    : "index.html";
+
+    homeButton.href =
+        window.location.pathname.includes("/news/")
+            ? "../index.html"
+            : "index.html";
 
     homeButton.setAttribute(
         "aria-label", "TOPページへ戻る"
@@ -597,6 +604,7 @@ document.head.appendChild(appleIcon);
     document.body.appendChild(homeButton);
 
 })();
+
 /* =========================
    プロフィールナビゲーション
    前後のメンバーへの移動
@@ -672,53 +680,46 @@ document.head.appendChild(appleIcon);
     `;
 
 })();
+
 /* =========================
-   未解禁コンテンツへのリンク
+   共通追加ナビゲーション
 ========================= */
 
 (() => {
 
-    const navMenu =
-        document.getElementById("nav-menu");
+    const navMenu = document.getElementById("nav-menu");
 
     if (!navMenu) return;
 
-    if (navMenu.querySelector(".secret-nav")) return;
-
-    const secretLink = document.createElement("a");
-
-    secretLink.className = "secret-nav";
-
-    secretLink.href =
+    const basePath =
         window.location.pathname.includes("/news/")
-            ? "../secret.html"
-            : "secret.html";
+            ? "../"
+            : "";
 
-    secretLink.textContent = "？？？";
+    const links = [
+        ["schedule-nav", "schedule.html", "SCHEDULE"],
+        ["special-nav", "special.html", "SPECIAL"],
+        ["secret-nav", "secret.html", "？？？"]
+    ];
 
-        // SCHEDULEへのリンク
+    links.forEach(([className, file, label]) => {
 
-    if (!navMenu.querySelector(".schedule-nav")) {
+        const link =
+            navMenu.querySelector("." + className)
+            || document.createElement("a");
 
-        const scheduleLink =
-            document.createElement("a");
+        link.classList.add(className);
 
-        scheduleLink.className = "schedule-nav";
+        link.href = basePath + file;
 
-        scheduleLink.href =
-            window.location.pathname.includes("/news/")
-                ? "../schedule.html"
-                : "schedule.html";
+        link.textContent = label;
 
-        scheduleLink.textContent = "SCHEDULE";
+        navMenu.appendChild(link);
 
-        navMenu.appendChild(scheduleLink);
-
-    }
-    
-    navMenu.appendChild(secretLink);
+    });
 
 })();
+
 /* =========================
    共通ヘッダーロゴ
 ========================= */
