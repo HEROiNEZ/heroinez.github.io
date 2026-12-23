@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SIDE STORY | HERO!NE-Z PROJECT</title>
+
+    <meta name="robots" content="noindex, follow">
+
+    <link rel="icon" href="../images/logo.png">
+
+    <!-- フォント -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap">
+
+    <!-- アイコン -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- ノベルゲーム専用CSS -->
+    <link rel="stylesheet" href="novel.css">
+
+</head>
+
+<body>
+
+    <main id="novel-game" class="novel-game">
+
+        <!-- 背景 -->
+        <div id="novel-background"
+             class="novel-background"
+             aria-hidden="true">
+        </div>
+
+        <!-- キャラクター立ち絵 -->
+        <div id="novel-characters"
+             class="novel-characters">
+
+            <div id="character-left"
+                 class="novel-character character-left">
+            </div>
+
+            <div id="character-center"
+                 class="novel-character character-center">
+            </div>
+
+            <div id="character-right"
+                 class="novel-character character-right">
+            </div>
+
+        </div>
+
+        <!-- 上部操作メニュー -->
+        <header class="novel-header">
+
+            <div class="novel-title-area">
+
+                <span class="novel-brand">
+                    HERO!NE-Z SIDE STORY
+                </span>
+
+                <span id="episode-title"
+                      class="novel-episode-title">
+                    EPISODE TITLE
+                </span>
+
+            </div>
+
+            <nav class="novel-controls"
+                 aria-label="ゲーム操作">
+
+                <button type="button" id="log-button">
+                    LOG
+                </button>
+
+                <button type="button" id="auto-button"
+                        aria-pressed="false">
+                    AUTO
+                </button>
+
+                <button type="button" id="skip-button">
+                    SKIP
+                </button>
+
+                <button type="button"
+                        id="settings-button"
+                        aria-label="設定">
+                    <i class="fa-solid fa-gear"
+                       aria-hidden="true"></i>
+                </button>
+
+                <button type="button"
+                        id="fullscreen-button"
+                        aria-label="全画面表示">
+                    <i class="fa-solid fa-expand"
+                       aria-hidden="true"></i>
+                </button>
+
+            </nav>
+
+        </header>
+
+        <!-- 会話ウィンドウ -->
+        <section id="dialogue-area"
+                 class="novel-dialogue-area"
+                 aria-label="会話">
+
+            <!-- 話者名 -->
+            <div id="speaker-name"
+                 class="novel-speaker-name">
+                赤羽舞歌
+            </div>
+
+            <!-- セリフ -->
+            <div id="dialogue-box"
+                 class="novel-dialogue-box">
+
+                <p id="dialogue-text"
+                   class="novel-dialogue-text">
+                    ノベルゲームのテスト画面です。
+                </p>
+
+                <button type="button"
+                        id="next-indicator"
+                        class="novel-next-indicator"
+                        aria-label="次のセリフへ">
+                    <i class="fa-solid fa-caret-down"
+                       aria-hidden="true"></i>
+                </button>
+
+            </div>
+
+            <p class="novel-next-guide">
+                CLICK / TAP TO NEXT
+            </p>
+
+        </section>
+
+        <!-- ゲーム開始画面 -->
+        <section id="novel-start-screen"
+                 class="novel-start-screen"
+                 hidden>
+
+            <p>HERO!NE-Z PROJECT</p>
+
+            <h1>SIDE STORY</h1>
+
+            <h2 id="start-episode-title">
+                EPISODE TITLE
+            </h2>
+
+            <button type="button" id="start-button">
+                START
+            </button>
+
+            <p class="novel-start-notice">
+                BGM・効果音が流れます。
+            </p>
+
+            <a href="../side-story.html">
+                BACK TO EPISODE LIST
+            </a>
+
+        </section>
+
+        <!-- 会話履歴 -->
+        <dialog id="novel-log-panel"
+                class="novel-panel">
+
+            <div class="novel-panel-header">
+
+                <h2>BACK LOG</h2>
+
+                <button type="button"
+                        id="close-log-button"
+                        aria-label="会話履歴を閉じる">
+                    ×
+                </button>
+
+            </div>
+
+            <div id="novel-log-content">
+            </div>
+
+        </dialog>
+
+        <!-- 設定画面 -->
+        <dialog id="novel-settings-panel"
+                class="novel-panel">
+
+            <div class="novel-panel-header">
+
+                <h2>SETTINGS</h2>
+
+                <button type="button"
+                        id="close-settings-button"
+                        aria-label="設定を閉じる">
+                    ×
+                </button>
+
+            </div>
+
+            <div class="novel-settings-content">
+
+                <label for="bgm-volume">
+                    BGM VOLUME
+                </label>
+
+                <input type="range"
+                       id="bgm-volume"
+                       min="0"
+                       max="100"
+                       value="10">
+
+                <label for="se-volume">
+                    SE VOLUME
+                </label>
+
+                <input type="range"
+                       id="se-volume"
+                       min="0"
+                       max="100"
+                       value="50">
+
+                <label for="text-speed">
+                    TEXT SPEED
+                </label>
+
+                <input type="range"
+                       id="text-speed"
+                       min="1"
+                       max="5"
+                       value="3">
+
+                <a href="../side-story.html"
+                   class="novel-exit-button">
+                    BACK TO EPISODE LIST
+                </a>
+
+            </div>
+
+        </dialog>
+
+        <!-- エピソード終了画面 -->
+        <section id="novel-end-screen"
+                 class="novel-end-screen"
+                 hidden>
+
+            <p>HERO!NE-Z SIDE STORY</p>
+
+            <h2>EPISODE FIN
+            </h2>
+
+           <button type="button" id="replay-button">
+    REPLAY
+</button>
+
+<a id="related-story-link"
+   target="_blank"
+   rel="noopener noreferrer"
+   hidden>
+    READ MAIN STORY ↗
+</a>
+
+<a href="../side-story.html">
+    BACK TO EPISODE LIST
+</a>
+
+        </section>
+
+        <!-- 音声再生 -->
+        <audio id="novel-bgm" loop preload="none"></audio>
+        <audio id="novel-se" preload="none"></audio>
+        <audio id="novel-text-se" preload="none"></audio>
+
+    </main>
+
+    <!-- 共通ノベルゲームエンジン -->
+
+   <script src="episode-loader.js"></script>
+
+</body>
+</html>
