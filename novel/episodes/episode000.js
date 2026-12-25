@@ -149,9 +149,10 @@ const episode = {
             text: "舞白は、5人の顔を一人ずつ見つめた。"
         },
 
-        {
+              {
             speaker: "mashiro",
-            showCharacters: [
+            mobileFixedCharacter: "mashiro",
+            showCharacters: [ 
                 {
                     character: "mashiro",
                     position: "center",
@@ -390,8 +391,9 @@ const episode = {
             text: "舞白はそっと目元を拭い、笑顔を見せた。"
         },
 
-        {
+               {
             speaker: "narrator",
+            mobileFixedCharacter: null,
             clearCharacters: true,
             bgm: null,
             ambient: "se/crowd_waiting.mp3",
