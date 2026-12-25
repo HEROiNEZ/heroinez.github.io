@@ -168,6 +168,10 @@ const characterPositions = {
 
 };
 
+/* スマートフォン用固定キャラクター */
+
+let mobileFixedCharacter = null;
+
 /* キャラクター登場・表情変更 */
 
 /* ========================================
@@ -1034,6 +1038,16 @@ async function showDialogue() {
 
     const line = episode.scenario[currentIndex];
 
+        /* スマートフォン用固定キャラクターの指定 */
+
+    if (currentIndex === 0) {
+        mobileFixedCharacter = null;
+    }
+
+    if (Object.hasOwn(line, "mobileFixedCharacter")) {
+        mobileFixedCharacter = line.mobileFixedCharacter;
+    }
+
     /* 環境音再生・切替・停止 */
     if (Object.hasOwn(line, "ambient")) {
         playAmbient(line.ambient, line.ambientLoop !== false);
@@ -1122,6 +1136,78 @@ async function showDialogue() {
     isLoadingDialogue = false;
 
     /* 話者の強調表示 */
+
+    /* 登場キャラクターの人数を判定 */
+
+    const visibleCharacterCount =
+        Object.values(characterPositions)
+            .filter(character => character !== null)
+            .length;
+
+    novelGame.dataset.characterCount =
+        String(visibleCharacterCount);
+
+    /* スマートフォン用キャラクター自動配置 */
+
+       const visiblePositions = Object.keys(characterPositions)
+        .filter(position => characterPositions[position] !== null);
+
+    /* スマートフォン用の表示人数制限 */
+
+    if (visiblePositions.length > 2) {
+
+        const fixedPosition = visiblePositions.find(
+            position =>
+                characterPositions[position] === mobileFixedCharacter
+        );
+
+        const speakerPosition = visiblePositions.find(
+            position =>
+                characterPositions[position] === line.speaker
+        );
+
+        const selectedPositions = [...new Set([
+            fixedPosition,
+            speakerPosition,
+            ...visiblePositions
+        ].filter(Boolean))].slice(0, 2);
+
+        visiblePositions.splice(
+            0,
+            visiblePositions.length,
+            ...visiblePositions.filter(
+                position => selectedPositions.includes(position)
+            )
+        );
+    }
+
+    Object.keys(characterPositions).forEach(position => {
+
+        const slot = document.getElementById(
+            `character-${position}`
+        );
+
+        if (!slot) return;
+
+        delete slot.dataset.mobilePosition;
+
+        const index = visiblePositions.indexOf(position);
+
+                if (index === -1) {
+            slot.dataset.mobilePosition = "hidden";
+            return;
+        }
+
+        const layouts = {
+            1: ["center"],
+            2: ["left", "right"],
+            3: ["left", "center", "right"]
+        };
+
+        slot.dataset.mobilePosition =
+            layouts[visiblePositions.length][index];
+
+    });
 
     highlightSpeaker(line.speaker);
 

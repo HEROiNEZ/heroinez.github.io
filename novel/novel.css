@@ -138,9 +138,16 @@ input:focus-visible {
     right: 5%;
 }
 
+/* 会話しているキャラクター */
+
+.novel-character:not(.inactive) {
+    z-index: 2;
+}
+
 /* 会話していないキャラクター */
 
 .novel-character.inactive {
+    z-index: 1;
     filter: brightness(0.55);
 }
 
@@ -481,6 +488,12 @@ input:focus-visible {
 
 @media (max-width: 768px) {
 
+           .novel-background {
+        background-size: cover;
+        background-position: center center;
+        background-color: #000000;
+    }
+
     .novel-header {
         flex-direction: column;
         align-items: stretch;
@@ -515,18 +528,65 @@ input:focus-visible {
         font-size: 10px;
     }
 
-    .novel-character {
-        width: 65%;
-        height: 75%;
-        bottom: 10%;
+       .novel-character {
+        width: 60%;
+        height: 100%;
+        bottom: -15%;
+    }
+
+        #novel-game[data-character-count="1"] .novel-character {
+        width: 70%;
+    }
+
+    #novel-game[data-character-count="2"] .novel-character {
+        width: 60%;
+    }
+
+       #novel-game[data-character-count="3"] .novel-character {
+        width: 60%;
+    }
+
+        /* スマートフォン用の立ち絵表示 */
+
+    .novel-character img {
+        object-fit: contain;
+        object-position: center top;
+        transform: translateY(100px) scale(1.5);
+        transform-origin: center top;
+    }
+
+    /* 3人登場時の縦位置調整 */
+
+    #novel-game[data-character-count="3"] .novel-character img {
+        transform: translateY(180px) scale(1.5);
     }
 
     .character-left {
-        left: -10%;
+        left: 0;
     }
 
     .character-right {
-        right: -10%;
+        right: 0;
+    }
+
+    /* 登場人数に応じた自動配置 */
+
+    .novel-character[data-mobile-position="left"] {
+        left: 0;
+        right: auto;
+        transform: none;
+    }
+
+    .novel-character[data-mobile-position="center"] {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+
+    .novel-character[data-mobile-position="right"] {
+        left: auto;
+        right: 0;
+        transform: none;
     }
 
     .novel-dialogue-area {
@@ -636,6 +696,26 @@ input:focus-visible {
     *::after {
         animation: none !important;
         transition: none !important;
+    }
+
+}
+
+/* ========================================
+   スマートフォン縦画面・キャラクター表示制限
+======================================== */
+
+@media (max-width: 768px) and (orientation: portrait) {
+
+    .novel-character[data-mobile-position="hidden"] {
+        display: none;
+    }
+
+    #novel-game[data-character-count="3"] .novel-character {
+        width: 60%;
+    }
+
+    #novel-game[data-character-count="3"] .novel-character img {
+        transform: translateY(100px) scale(1.5);
     }
 
 }
