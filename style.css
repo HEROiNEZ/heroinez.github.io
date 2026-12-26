@@ -4149,3 +4149,286 @@ h1,
     }
 
 }
+/* =========================
+   CONTACT ページ
+========================= */
+
+.contact-page {
+    width: 90%;
+    max-width: 1000px;
+    margin: 60px auto;
+    color: #ffffff;
+}
+
+/* ページ見出し */
+
+.contact-heading {
+    font-size: 36px;
+    letter-spacing: 5px;
+    text-align: center;
+    padding-bottom: 20px;
+    margin-bottom: 35px;
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(
+        to right,
+        #ff3333,
+        #3366ff,
+        #33cc88,
+        #ffdd33,
+        #ffffff,
+        #999999
+    ) 1;
+}
+
+.contact-introduction {
+    font-size: 16px;
+    color: #cccccc;
+    letter-spacing: 2px;
+    line-height: 1.8;
+    margin-bottom: 50px;
+}
+
+/* お問い合わせ案内 */
+
+.contact-section {
+    padding: 35px 40px;
+    margin-bottom: 35px;
+    background: #1a1a1a;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.contact-section h2 {
+    font-size: 26px;
+    letter-spacing: 3px;
+    line-height: 1.5;
+    margin: 0 0 10px;
+}
+
+.contact-section .contact-subtitle {
+    font-size: 13px;
+    color: #aaaaaa;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #555555;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.contact-section p {
+    font-size: 16px;
+    line-height: 2.2;
+    margin-bottom: 20px;
+}
+
+.contact-section p:last-child {
+    margin-bottom: 0;
+}
+
+/* 公式メールアドレス */
+
+.contact-mail-section {
+    text-align: center;
+}
+
+.contact-mail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin: 35px auto 25px;
+    border: 1px solid #555555;
+    border-radius: 50%;
+    background: #111111;
+    font-size: 36px;
+}
+
+.contact-section .contact-email-address {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+    overflow-wrap: anywhere;
+}
+
+/* メール送信ボタン */
+
+.contact-mail-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 35px;
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid #ffffff;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.contact-mail-button:hover {
+    background: #111111;
+    color: #ffffff;
+    box-shadow: 0 0 20px #ffffff40;
+}
+
+.contact-mail-button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 5px;
+}
+
+.contact-section .contact-note {
+    color: #aaaaaa;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* CONTACT スマートフォン対応 */
+
+@media screen and (max-width: 768px) {
+
+    .contact-page {
+        width: 92%;
+        margin: 35px auto;
+    }
+
+    .contact-heading {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+
+    .contact-introduction {
+        font-size: 14px;
+        letter-spacing: 1px;
+        margin-bottom: 35px;
+    }
+
+    .contact-section {
+        padding: 25px 20px;
+        margin-bottom: 25px;
+    }
+
+    .contact-section h2 {
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+
+    .contact-section .contact-subtitle {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .contact-section p {
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    .contact-mail-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 28px;
+        margin: 25px auto 20px;
+    }
+
+    .contact-section .contact-email-address {
+        font-size: 16px;
+        letter-spacing: 0;
+    }
+
+    .contact-mail-button {
+        width: 100%;
+        max-width: 300px;
+        padding: 15px 10px;
+        font-size: 14px;
+    }
+
+    .contact-section .contact-note {
+        font-size: 11px;
+    }
+
+}
+
+/* アニメーション軽減設定 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-mail-button {
+        transition: none;
+    }
+
+}
+/* =========================
+   共通フッター CONTACT
+========================= */
+
+.footer-contact {
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.footer-contact a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 35px;
+    border: 1px solid #555555;
+    border-radius: 5px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: 0.3s ease;
+}
+
+.footer-contact a i {
+    font-size: 18px;
+}
+
+.footer-contact a:hover {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+    box-shadow: 0 0 15px #ffffff30;
+}
+
+.footer-contact a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 5px;
+}
+
+/* スマートフォン対応 */
+
+@media screen and (max-width: 768px) {
+
+    .footer-contact {
+        margin-bottom: 25px;
+    }
+
+    .footer-contact a {
+        padding: 12px 30px;
+        font-size: 12px;
+    }
+
+    .footer-contact a i {
+        font-size: 16px;
+    }
+
+}
+
+/* アニメーション軽減設定 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .footer-contact a {
+        transition: none;
+    }
+
+}

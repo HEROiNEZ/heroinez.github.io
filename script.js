@@ -210,6 +210,13 @@ footer.innerHTML = `
 
     </div>
 
+<div class="footer-contact">
+    <a href="${new URL("contact.html", document.currentScript.src).href}">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+        CONTACT
+    </a>
+</div>
+
     <div class="footer-credit">
 
         <p class="footer-project-name">
@@ -277,18 +284,19 @@ document.head.appendChild(appleIcon);
         window.location.pathname.split("/").pop()
         || "index.html";
 
-    const loadingPages = [
-        "index.html",
-        "news.html",
-        "about.html",
-        "character.html",
-        "story.html",
-        "music.html",
-        "schedule.html",
-        "special.html",
-        "side-story.html",
-        "secret.html"
-    ];
+   const loadingPages = [
+    "index.html",
+    "news.html",
+    "about.html",
+    "character.html",
+    "story.html",
+    "music.html",
+    "schedule.html",
+    "special.html",
+    "side-story.html",
+    "contact.html",
+    "secret.html"
+];
 
     // 個別記事・個別プロフィールでは表示しない
 
@@ -696,11 +704,12 @@ document.head.appendChild(appleIcon);
             ? "../"
             : "";
 
-    const links = [
-        ["schedule-nav", "schedule.html", "SCHEDULE"],
-        ["special-nav", "special.html", "SPECIAL"],
-        ["secret-nav", "secret.html", "？？？"]
-    ];
+   const links = [
+    ["schedule-nav", "schedule.html", "SCHEDULE"],
+    ["special-nav", "special.html", "SPECIAL"],
+    ["contact-nav", "contact.html", "CONTACT"],
+    ["secret-nav", "secret.html", "？？？"]
+];
 
     links.forEach(([className, file, label]) => {
 
