@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <!-- TOP -->
+    <url>
+        <loc>https://heroinez.github.io/</loc>
+    </url>
+
+    <!-- MAIN PAGES -->
+    <url>
+        <loc>https://heroinez.github.io/news.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/about.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/character.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/story.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/music.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/schedule.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/special.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/side-story.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/contact.html</loc>
+    </url>
+
+    <!-- HERO!NE-Z -->
+    <url>
+        <loc>https://heroinez.github.io/maika.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/nanami.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/kanon.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/chiharu.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/mio.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/yuzuki.html</loc>
+    </url>
+
+    <!-- G-GIRLS' -->
+    <url>
+        <loc>https://heroinez.github.io/akane.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/miyabi.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/marina.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/rinka.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/mashiro.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/manami.html</loc>
+    </url>
+
+    <!-- NEWS ARTICLES -->
+    <url>
+        <loc>https://heroinez.github.io/news/20270108.1.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/news/20270108.2.html</loc>
+    </url>
+    <url>
+        <loc>https://heroinez.github.io/news/20270108.3.html</loc>
+    </url>
+
+</urlset>
