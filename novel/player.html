@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -22,6 +21,11 @@
 
     <!-- ノベルゲーム専用CSS -->
     <link rel="stylesheet" href="novel.css">
+
+    <!-- Cookie同意専用CSS -->
+    <link rel="stylesheet"
+          id="heroinez-cookie-css"
+          href="../cookie-consent.css">
 
 </head>
 
@@ -235,6 +239,12 @@
                        max="5"
                        value="3">
 
+                <!--
+                    COOKIE SETTINGSは
+                    cookie-consent.jsによって
+                    自動生成されます。
+                -->
+
                 <a href="../side-story.html"
                    class="novel-exit-button">
                     BACK TO EPISODE LIST
@@ -251,23 +261,22 @@
 
             <p>HERO!NE-Z SIDE STORY</p>
 
-            <h2>EPISODE FIN
-            </h2>
+            <h2>EPISODE FIN</h2>
 
-           <button type="button" id="replay-button">
-    REPLAY
-</button>
+            <button type="button" id="replay-button">
+                REPLAY
+            </button>
 
-<a id="related-story-link"
-   target="_blank"
-   rel="noopener noreferrer"
-   hidden>
-    READ MAIN STORY ↗
-</a>
+            <a id="related-story-link"
+               target="_blank"
+               rel="noopener noreferrer"
+               hidden>
+                READ MAIN STORY ↗
+            </a>
 
-<a href="../side-story.html">
-    BACK TO EPISODE LIST
-</a>
+            <a href="../side-story.html">
+                BACK TO EPISODE LIST
+            </a>
 
         </section>
 
@@ -279,8 +288,11 @@
     </main>
 
     <!-- 共通ノベルゲームエンジン -->
+    <script src="episode-loader.js"></script>
 
-   <script src="episode-loader.js"></script>
+    <!-- Cookie同意・アクセス解析管理 -->
+    <script id="heroinez-cookie-js"
+            src="../cookie-consent.js"></script>
 
 </body>
 </html>
