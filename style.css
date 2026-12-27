@@ -4432,3 +4432,115 @@ h1,
     }
 
 }
+/* =========================
+   PRIVACY POLICY
+========================= */
+
+.privacy-page .contact-section {
+    text-align: left;
+}
+
+.privacy-page .contact-section h2 {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.privacy-page .contact-section p {
+    line-height: 1.9;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.privacy-page .contact-section ul {
+    padding-left: 1.5em;
+    margin: 15px 0;
+}
+
+.privacy-page .contact-section li {
+    line-height: 1.9;
+    margin-bottom: 8px;
+}
+
+.privacy-page .contact-section a:not(.contact-mail-button) {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+}
+
+.privacy-page .contact-section a:not(.contact-mail-button):hover {
+    opacity: 0.7;
+}
+
+.privacy-page .contact-mail-section {
+    text-align: center;
+}
+
+.privacy-date {
+    text-align: right;
+    color: #aaaaaa;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin: 30px 0 50px;
+}
+
+/* スマートフォン対応 */
+
+@media screen and (max-width: 768px) {
+
+    .privacy-page .contact-heading {
+        font-size: clamp(1.5rem, 6vw, 2.2rem);
+        overflow-wrap: anywhere;
+    }
+
+       .privacy-page .contact-section h2 {
+        font-size: 1.05rem;
+        letter-spacing: 0.02em;
+        text-wrap: balance;
+    }
+
+    .privacy-page .contact-section p,
+    .privacy-page .contact-section li {
+        font-size: 0.9rem;
+    }
+
+    .privacy-date {
+        font-size: 0.8rem;
+    }
+
+}
+/* =========================
+   FOOTER PRIVACY POLICY
+========================= */
+
+.footer-privacy {
+    text-align: center;
+    margin: 20px 0 30px;
+}
+
+.footer-privacy a {
+    color: #aaaaaa;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 0.3s ease;
+}
+
+.footer-privacy a:hover,
+.footer-privacy a:focus-visible {
+    color: #ffffff;
+}
+
+@media screen and (max-width: 768px) {
+
+    .footer-privacy {
+        margin: 15px 0 25px;
+    }
+
+    .footer-privacy a {
+        font-size: 0.75rem;
+    }
+
+}

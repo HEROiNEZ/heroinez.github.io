@@ -1,0 +1,487 @@
+/* ==================================================
+   HERO!NE-Z PROJECT
+   OFFICIAL WEBSITE
+   COOKIE CONSENT DESIGN
+================================================== */
+
+
+/* ==================================================
+   Cookie同意バナー
+================================================== */
+
+#cookie-consent-banner {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 40px);
+    max-width: 760px;
+    max-height: calc(100dvh - 48px);
+
+    box-sizing: border-box;
+    overflow-y: auto;
+
+    background: #151515;
+    color: #ffffff;
+
+    border: 1px solid #444444;
+    border-radius: 14px;
+
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.65);
+
+    z-index: 99999;
+
+    font-family:
+        Arial,
+        "Hiragino Kaku Gothic ProN",
+        "Yu Gothic",
+        Meiryo,
+        sans-serif;
+
+    text-align: left;
+
+    animation: cookie-banner-appear 0.35s ease both;
+}
+
+
+/* 非表示状態 */
+
+#cookie-consent-banner[hidden] {
+    display: none !important;
+}
+
+
+/* ==================================================
+   HERO!NE-Z 6色グラデーション
+================================================== */
+
+#cookie-consent-banner::before {
+    content: "";
+
+    display: block;
+
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #ff3333,
+        #3366ff,
+        #33cc88,
+        #ffdd33,
+        #ffffff,
+        #999999
+    );
+}
+
+
+/* ==================================================
+   バナー内部
+================================================== */
+
+#cookie-consent-banner .cookie-consent-inner {
+    padding: 26px 30px;
+    box-sizing: border-box;
+}
+
+
+/* ==================================================
+   見出し
+================================================== */
+
+#cookie-consent-title {
+    margin: 0 0 18px;
+
+    color: #ffffff;
+
+    font-family: "Orbitron", Arial, sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+
+    text-align: left;
+}
+
+
+/* ==================================================
+   説明文
+================================================== */
+
+#cookie-consent-banner .cookie-consent-description {
+    margin: 0 0 12px;
+
+    color: #dddddd;
+
+    font-size: 0.95rem;
+    line-height: 1.9;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   プライバシーポリシー
+================================================== */
+
+#cookie-consent-banner .cookie-consent-policy {
+    margin: 0 0 16px;
+
+    color: #cccccc;
+
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+#cookie-consent-banner .cookie-privacy-link {
+    color: #ffffff;
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    transition: color 0.2s ease;
+}
+
+#cookie-consent-banner .cookie-privacy-link:hover {
+    color: #bbbbbb;
+}
+
+
+/* ==================================================
+   現在の同意状態
+================================================== */
+
+#cookie-consent-banner .cookie-consent-status {
+    margin: 0 0 18px;
+
+    color: #aaaaaa;
+
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+
+/* ==================================================
+   ボタン配置
+================================================== */
+
+#cookie-consent-banner .cookie-consent-actions {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+
+/* ==================================================
+   同意・拒否ボタン
+================================================== */
+
+#cookie-consent-banner .cookie-consent-button {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 16px;
+
+    box-sizing: border-box;
+
+    appearance: none;
+
+    background: #252525;
+    color: #ffffff;
+
+    border: 1px solid #777777;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    letter-spacing: 0.06em;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* マウス操作時 */
+
+@media (hover: hover) {
+
+    #cookie-consent-banner .cookie-consent-button:hover {
+        background: #ffffff;
+        color: #111111;
+        border-color: #ffffff;
+    }
+
+}
+
+
+/* 押下時 */
+
+#cookie-consent-banner .cookie-consent-button:active {
+    background: #dddddd;
+    color: #111111;
+}
+
+
+/* ==================================================
+   エラーメッセージ
+================================================== */
+
+#cookie-consent-banner .cookie-consent-message {
+    margin: 14px 0 0;
+
+    color: #ffaaaa;
+
+    font-size: 0.8rem;
+    line-height: 1.7;
+}
+
+#cookie-consent-banner .cookie-consent-message:empty {
+    display: none;
+}
+
+
+/* ==================================================
+   フッター COOKIE SETTINGS
+================================================== */
+
+.footer-cookie-settings {
+    margin: 0 0 30px;
+
+    text-align: center;
+}
+
+.footer-cookie-settings .cookie-settings-link {
+    appearance: none;
+
+    padding: 8px 12px;
+
+    background: transparent;
+    color: #aaaaaa;
+
+    border: none;
+
+    font-family: inherit;
+    font-size: 0.85rem;
+
+    letter-spacing: 0.08em;
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.footer-cookie-settings .cookie-settings-link:hover {
+    color: #ffffff;
+}
+
+
+/* ==================================================
+   SIDE STORY COOKIE SETTINGS
+================================================== */
+
+.novel-cookie-settings {
+    width: 100%;
+
+    margin: 18px 0;
+
+    box-sizing: border-box;
+
+    text-align: center;
+}
+
+.novel-cookie-settings .cookie-settings-link {
+    appearance: none;
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: 12px 16px;
+
+    box-sizing: border-box;
+
+    background: #252525;
+    color: #ffffff;
+
+    border: 1px solid #777777;
+    border-radius: 6px;
+
+    font-family: "Orbitron", Arial, sans-serif;
+    font-size: 0.8rem;
+
+    letter-spacing: 0.08em;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.novel-cookie-settings .cookie-settings-link:hover {
+    background: #ffffff;
+    color: #111111;
+}
+
+
+/* ==================================================
+   SIDE STORY ダイアログ内のバナー
+================================================== */
+
+dialog #cookie-consent-banner {
+    position: fixed;
+
+    bottom: 20px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    max-height: calc(100dvh - 40px);
+
+    z-index: 99999;
+}
+
+
+/* ==================================================
+   キーボード操作
+================================================== */
+
+#cookie-consent-banner button:focus-visible,
+#cookie-consent-banner a:focus-visible,
+.cookie-settings-link:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+
+/* ==================================================
+   表示アニメーション
+================================================== */
+
+@keyframes cookie-banner-appear {
+
+    from {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+}
+
+
+/* ==================================================
+   スマートフォン対応
+================================================== */
+
+@media screen and (max-width: 768px) {
+
+    #cookie-consent-banner {
+        bottom: calc(
+            12px + env(safe-area-inset-bottom, 0px)
+        );
+
+        width: calc(100% - 24px);
+
+        max-height: calc(
+            100dvh - 36px
+            - env(safe-area-inset-bottom, 0px)
+        );
+
+        border-radius: 10px;
+    }
+
+    #cookie-consent-banner .cookie-consent-inner {
+        padding: 18px;
+    }
+
+    #cookie-consent-title {
+        margin-bottom: 12px;
+
+        font-size: 1.1rem;
+
+        letter-spacing: 0.08em;
+    }
+
+    #cookie-consent-banner .cookie-consent-description {
+        font-size: 0.85rem;
+        line-height: 1.8;
+    }
+
+    #cookie-consent-banner .cookie-consent-policy {
+        margin-bottom: 12px;
+
+        font-size: 0.8rem;
+    }
+
+    #cookie-consent-banner .cookie-consent-status {
+        margin-bottom: 14px;
+
+        font-size: 0.75rem;
+    }
+
+    #cookie-consent-banner .cookie-consent-actions {
+        gap: 10px;
+    }
+
+    #cookie-consent-banner .cookie-consent-button {
+        min-height: 46px;
+
+        padding: 10px;
+
+        font-size: 0.85rem;
+    }
+
+    .footer-cookie-settings {
+        margin-bottom: 25px;
+    }
+
+    .footer-cookie-settings .cookie-settings-link {
+        font-size: 0.75rem;
+    }
+
+    dialog #cookie-consent-banner {
+        bottom: calc(
+            12px + env(safe-area-inset-bottom, 0px)
+        );
+    }
+
+}
+
+
+/* ==================================================
+   アニメーション軽減設定
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #cookie-consent-banner {
+        animation: none;
+    }
+
+    #cookie-consent-banner *,
+    .cookie-settings-link {
+        transition: none;
+    }
+
+}

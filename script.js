@@ -217,7 +217,13 @@ footer.innerHTML = `
     </a>
 </div>
 
-    <div class="footer-credit">
+<div class="footer-privacy">
+    <a href="${new URL("privacy.html", document.currentScript.src).href}">
+        PRIVACY POLICY
+    </a>
+</div>
+
+<div class="footer-credit">
 
         <p class="footer-project-name">
             HERO!NE-Z PROJECT
@@ -295,6 +301,7 @@ document.head.appendChild(appleIcon);
     "special.html",
     "side-story.html",
     "contact.html",
+    "privacy.html",
     "secret.html"
 ];
 
@@ -765,5 +772,67 @@ document.head.appendChild(appleIcon);
     `;
 
     header.prepend(headerLogo);
+
+})();
+/* ==================================================
+   COOKIE CONSENT & ANALYTICS
+   共通読み込み設定
+================================================== */
+
+(() => {
+
+    "use strict";
+
+    const baseURL = new URL(
+        "./",
+        document.currentScript.src
+    );
+
+    /* Cookie同意専用CSS */
+
+    if (!document.getElementById("heroinez-cookie-css")) {
+
+        const cookieStylesheet =
+            document.createElement("link");
+
+        cookieStylesheet.id =
+            "heroinez-cookie-css";
+
+        cookieStylesheet.rel =
+            "stylesheet";
+
+        cookieStylesheet.href = new URL(
+            "cookie-consent.css",
+            baseURL
+        ).href;
+
+        document.head.appendChild(
+            cookieStylesheet
+        );
+
+    }
+
+    /* Cookie同意専用JavaScript */
+
+    if (!document.getElementById("heroinez-cookie-js")) {
+
+        const cookieScript =
+            document.createElement("script");
+
+        cookieScript.id =
+            "heroinez-cookie-js";
+
+        cookieScript.src = new URL(
+            "cookie-consent.js",
+            baseURL
+        ).href;
+
+        cookieScript.async = true;
+
+        document.body.appendChild(
+            cookieScript
+        );
+
+    }
 
 })();
